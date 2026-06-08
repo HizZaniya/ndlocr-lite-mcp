@@ -1,7 +1,7 @@
 FROM debian:bookworm-slim
 
 RUN apt-get update && apt-get install -y --no-install-recommends \
-    curl git ca-certificates gnupg jq shellcheck \
+    curl git ca-certificates gnupg jq shellcheck libcairo2-dev \
     && rm -rf /var/lib/apt/lists/*
 
 # GitHub CLI (gh)
