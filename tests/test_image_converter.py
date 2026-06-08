@@ -53,3 +53,20 @@ def test_pillow_conversion_result_is_valid_png(tmp_path):
 
     assert img.format == "PNG"
     assert img.mode == "RGB"
+
+
+def test_heic_converted_to_png(tmp_path):
+    import pillow_heif
+    from PIL import Image as PILImage
+
+    pillow_heif.register_heif_opener()
+    src = tmp_path / "image.heic"
+    img = PILImage.new("RGB", (4, 4), color=(0, 128, 255))
+    heif_file = pillow_heif.from_pillow(img)
+    heif_file.save(str(src))
+
+    results = convert_to_supported(src)
+
+    assert len(results) == 1
+    assert results[0].suffix == ".png"
+    assert results[0].exists()
