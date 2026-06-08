@@ -1,0 +1,12 @@
+{
+    "mcpServers": {
+        "ndlocr-lite-mcp": {
+            "command": "uvx",
+            "args": [
+                "--from",
+                "/path/to/ndlocr-lite-mcp",
+                "ndlocr-lite-mcp"
+            ]
+        }
+    }
+}
