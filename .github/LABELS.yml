@@ -1,0 +1,55 @@
+breaking-change:
+  color: "D93F0B"
+  description: "MCP tool signature or behavior change requiring user action"
+
+feature:
+  color: "0075CA"
+  description: "New MCP tool or capability"
+
+enhancement:
+  color: "A2EEEF"
+  description: "Improvement to existing tool or behavior"
+
+bug:
+  color: "D73A4A"
+  description: "Regression: something that used to work now doesn't"
+
+fix:
+  color: "E4E669"
+  description: "Non-regression defect fix"
+
+mcp:
+  color: "BFD4F2"
+  description: "FastMCP server layer changes (server.py)"
+
+ndlocr-lite:
+  color: "C5DEF5"
+  description: "NDLOCR-lite CLI wrapper layer changes (ndlocr_lite.py)"
+
+devcontainer:
+  color: "F9D0C4"
+  description: "Dev Container / Dockerfile changes"
+
+performance:
+  color: "1D76DB"
+  description: "Measurable speed or memory improvement (benchmarks required)"
+
+docs:
+  color: "0075CA"
+  description: "Documentation only (README, comments, guides)"
+
+ci:
+  color: "FBCA04"
+  description: "GitHub Actions workflow changes"
+
+build:
+  color: "FBCA04"
+  description: "pyproject.toml, uv, or toolchain configuration"
+
+dependencies:
+  color: "0366D6"
+  description: "Dependency version bumps"
+
+skip-changelog:
+  color: "EEEEEE"
+  description: "Intentionally excluded from release notes"

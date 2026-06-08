@@ -1,0 +1,51 @@
+[build-system]
+requires = ["hatchling"]
+build-backend = "hatchling.build"
+
+[project]
+name = "ndlocr-lite-mcp"
+version = "0.1.0"
+description = "MCP server wrapping the NDLOCR-lite CLI"
+readme = "README.md"
+requires-python = ">=3.13"
+license = { file = "LICENSE" }
+dependencies = [
+    "fastmcp>=3.3.1",
+]
+
+[project.scripts]
+ndlocr-lite-mcp = "ndlocr_lite_mcp.server:main"
+
+[tool.hatch.build.targets.wheel]
+packages = ["src/ndlocr_lite_mcp"]
+
+[tool.ruff]
+target-version = "py313"
+line-length = 100
+
+[tool.ruff.lint]
+select = ["E", "W", "F", "I", "B", "UP", "RUF"]
+ignore = ["B008"]
+
+[tool.ruff.lint.isort]
+known-first-party = ["ndlocr_lite_mcp"]
+
+[tool.ruff.format]
+quote-style = "double"
+
+[tool.ty.environment]
+python-version = "3.13"
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+asyncio_mode = "auto"
+
+[dependency-groups]
+dev = [
+    "pytest>=8.0",
+    "pytest-asyncio>=0.24.0",
+    "pytest-mock>=3.14",
+    "pre-commit>=4.0",
+    "ty>=0.0.38",
+    "ruff>=0.15.14",
+]
