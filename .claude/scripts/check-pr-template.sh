@@ -20,12 +20,18 @@ if ! echo "$command" | grep -qE 'gh pr create'; then
 fi
 
 # ツール出力から PR URL を抽出
+# tool_response は文字列または {"output":...} / {"stdout":...} のどちらでも対応する
 output=$(echo "$input" | python3 -c "
 import sys, json
 try:
     d = json.load(sys.stdin)
-    resp = d.get('tool_response', {})
-    print(resp.get('output', '') or resp.get('stdout', ''))
+    resp = d.get('tool_response', '')
+    if isinstance(resp, str):
+        print(resp)
+    elif isinstance(resp, dict):
+        print(resp.get('output', '') or resp.get('stdout', ''))
+    else:
+        print('')
 except Exception:
     print('')
 " 2>/dev/null || true)
