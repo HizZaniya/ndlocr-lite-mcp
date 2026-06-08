@@ -11,6 +11,10 @@ requires-python = ">=3.13"
 license = { file = "LICENSE" }
 dependencies = [
     "fastmcp>=3.3.1",
+    "pymupdf>=1.25",
+    "pillow>=11.0",
+    "pillow-heif>=0.21",
+    "cairosvg>=2.7",
 ]
 
 [project.scripts]
@@ -32,6 +36,12 @@ known-first-party = ["ndlocr_lite_mcp"]
 
 [tool.ruff.format]
 quote-style = "double"
+
+[tool.pyright]
+include = ["src", "tests"]
+extraPaths = ["src"]
+venvPath = "."
+venv = ".venv"
 
 [tool.ty.environment]
 python-version = "3.13"
