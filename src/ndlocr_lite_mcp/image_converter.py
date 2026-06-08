@@ -47,7 +47,16 @@ def _convert_heif(path: Path) -> Path:
 
 
 def _convert_svg(path: Path) -> Path:
-    raise NotImplementedError
+    import tempfile
+
+    try:
+        import cairosvg
+    except ImportError as e:
+        raise ValueError("SVG conversion requires cairosvg: pip install cairosvg") from e
+
+    tmp = tempfile.NamedTemporaryFile(suffix=".png", delete=False)
+    cairosvg.svg2png(url=str(path), write_to=tmp.name)
+    return Path(tmp.name)
 
 
 def _convert_pdf(path: Path) -> list[Path]:
