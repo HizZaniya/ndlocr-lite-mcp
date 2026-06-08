@@ -37,6 +37,11 @@ known-first-party = ["ndlocr_lite_mcp"]
 [tool.ruff.format]
 quote-style = "double"
 
+[tool.pyright]
+include = ["src", "tests"]
+venvPath = "."
+venv = ".venv"
+
 [tool.ty.environment]
 python-version = "3.13"
 
