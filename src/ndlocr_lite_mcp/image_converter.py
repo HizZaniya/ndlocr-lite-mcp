@@ -1,9 +1,6 @@
 from pathlib import Path
 
 _NATIVE_SUFFIXES = frozenset({".jpg", ".jpeg", ".png", ".tiff", ".tif", ".jp2", ".bmp"})
-_ALL_SUFFIXES = _NATIVE_SUFFIXES | frozenset(
-    {".webp", ".gif", ".avif", ".heic", ".heif", ".svg", ".pdf"}
-)
 
 
 def convert_to_supported(path: Path) -> list[Path]:
