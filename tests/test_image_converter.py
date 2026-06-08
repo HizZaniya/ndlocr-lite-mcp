@@ -4,12 +4,12 @@ from PIL import Image
 from ndlocr_lite_mcp.image_converter import convert_to_supported
 
 # Check if cairosvg is available (both importable and system libs present)
+HAS_CAIROSVG = False
 try:
-    import cairosvg  # noqa: F401
-
+    __import__("cairosvg")
     HAS_CAIROSVG = True
 except (ImportError, OSError):
-    HAS_CAIROSVG = False
+    pass
 
 
 @pytest.mark.parametrize("ext", [".jpg", ".jpeg", ".png", ".tiff", ".tif", ".jp2", ".bmp"])
