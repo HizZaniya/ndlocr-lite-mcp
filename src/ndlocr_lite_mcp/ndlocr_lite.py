@@ -1,5 +1,23 @@
+import subprocess
 import xml.etree.ElementTree as ET
 from pathlib import Path
+
+
+def run(
+    source_path: Path,
+    output_dir: Path,
+    *,
+    viz: bool = False,
+    enable_tcy: bool = False,
+) -> None:
+    cmd = ["ndlocr-lite", "--sourceimg", str(source_path), "--output", str(output_dir)]
+    if viz:
+        cmd += ["--viz", "True"]
+    if enable_tcy:
+        cmd += ["--enable-tcy"]
+    result = subprocess.run(cmd, capture_output=True, text=True)
+    if result.returncode != 0:
+        raise RuntimeError(f"ndlocr-lite failed:\n{result.stderr}")
 
 
 def parse_xml_to_json(xml_path: Path, page_num: int = 1) -> dict:

@@ -1,6 +1,9 @@
+import subprocess
 from pathlib import Path
 
-from ndlocr_lite_mcp.ndlocr_lite import parse_xml_to_json
+import pytest
+
+from ndlocr_lite_mcp.ndlocr_lite import parse_xml_to_json, run
 
 FIXTURES_DIR = Path(__file__).parent / "fixtures"
 
@@ -48,3 +51,49 @@ def test_parse_xml_ignores_non_text_blocks():
 
     assert all(r.get("text") is not None for r in result["regions"])
     assert len(result["regions"]) == 3
+
+
+def test_run_calls_correct_command(mocker, tmp_path):
+    mock_run = mocker.patch("subprocess.run")
+    mock_run.return_value = subprocess.CompletedProcess(args=[], returncode=0, stdout="", stderr="")
+    source = tmp_path / "image.png"
+    output_dir = tmp_path / "out"
+
+    run(source, output_dir)
+
+    mock_run.assert_called_once_with(
+        ["ndlocr-lite", "--sourceimg", str(source), "--output", str(output_dir)],
+        capture_output=True,
+        text=True,
+    )
+
+
+def test_run_adds_viz_flag_when_requested(mocker, tmp_path):
+    mock_run = mocker.patch("subprocess.run")
+    mock_run.return_value = subprocess.CompletedProcess(args=[], returncode=0, stdout="", stderr="")
+
+    run(tmp_path / "image.png", tmp_path / "out", viz=True)
+
+    call_args = mock_run.call_args[0][0]
+    assert "--viz" in call_args
+    assert "True" in call_args
+
+
+def test_run_adds_enable_tcy_flag_when_requested(mocker, tmp_path):
+    mock_run = mocker.patch("subprocess.run")
+    mock_run.return_value = subprocess.CompletedProcess(args=[], returncode=0, stdout="", stderr="")
+
+    run(tmp_path / "image.png", tmp_path / "out", enable_tcy=True)
+
+    call_args = mock_run.call_args[0][0]
+    assert "--enable-tcy" in call_args
+
+
+def test_run_raises_on_nonzero_exit(mocker, tmp_path):
+    mock_run = mocker.patch("subprocess.run")
+    mock_run.return_value = subprocess.CompletedProcess(
+        args=[], returncode=1, stdout="", stderr="model error"
+    )
+
+    with pytest.raises(RuntimeError, match="ndlocr-lite failed"):
+        run(tmp_path / "image.png", tmp_path / "out")
