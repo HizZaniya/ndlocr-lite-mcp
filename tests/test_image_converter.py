@@ -70,3 +70,35 @@ def test_heic_converted_to_png(tmp_path):
     assert len(results) == 1
     assert results[0].suffix == ".png"
     assert results[0].exists()
+
+
+def test_pdf_converted_to_one_png_per_page(tmp_path):
+    import fitz
+
+    src = tmp_path / "doc.pdf"
+    doc = fitz.open()
+    doc.new_page(width=100, height=100)
+    doc.new_page(width=100, height=100)
+    doc.save(str(src))
+    doc.close()
+
+    results = convert_to_supported(src)
+
+    assert len(results) == 2
+    for p in results:
+        assert p.suffix == ".png"
+        assert p.exists()
+
+
+def test_single_page_pdf_returns_one_path(tmp_path):
+    import fitz
+
+    src = tmp_path / "single.pdf"
+    doc = fitz.open()
+    doc.new_page(width=100, height=100)
+    doc.save(str(src))
+    doc.close()
+
+    results = convert_to_supported(src)
+
+    assert len(results) == 1

@@ -51,4 +51,17 @@ def _convert_svg(path: Path) -> Path:
 
 
 def _convert_pdf(path: Path) -> list[Path]:
-    raise NotImplementedError
+    import tempfile
+
+    import fitz
+
+    doc = fitz.open(str(path))
+    paths = []
+    for page_num in range(len(doc)):
+        page = doc.load_page(page_num)
+        pix = page.get_pixmap()
+        tmp = tempfile.NamedTemporaryFile(suffix=".png", delete=False)
+        pix.save(tmp.name)
+        paths.append(Path(tmp.name))
+    doc.close()
+    return paths
