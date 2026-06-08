@@ -39,6 +39,7 @@ quote-style = "double"
 
 [tool.pyright]
 include = ["src", "tests"]
+extraPaths = ["src"]
 venvPath = "."
 venv = ".venv"
 
