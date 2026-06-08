@@ -19,7 +19,16 @@ def convert_to_supported(path: Path) -> list[Path]:
 
 
 def _convert_pillow(path: Path) -> Path:
-    raise NotImplementedError
+    import tempfile
+
+    from PIL import Image
+
+    img = Image.open(path)
+    if img.mode not in {"RGB", "L"}:
+        img = img.convert("RGB")
+    tmp = tempfile.NamedTemporaryFile(suffix=".png", delete=False)
+    img.save(tmp.name, "PNG")
+    return Path(tmp.name)
 
 
 def _convert_heif(path: Path) -> Path:

@@ -1,4 +1,5 @@
 import pytest
+from PIL import Image
 
 from ndlocr_lite_mcp.image_converter import convert_to_supported
 
@@ -19,3 +20,36 @@ def test_unsupported_extension_raises_value_error(tmp_path):
 
     with pytest.raises(ValueError, match="Unsupported image format"):
         convert_to_supported(img)
+
+
+def test_webp_converted_to_png(tmp_path):
+    src = tmp_path / "image.webp"
+    Image.new("RGB", (4, 4), color=(255, 255, 255)).save(str(src), "WEBP")
+
+    results = convert_to_supported(src)
+
+    assert len(results) == 1
+    assert results[0].suffix == ".png"
+    assert results[0].exists()
+
+
+def test_gif_converted_to_png(tmp_path):
+    src = tmp_path / "image.gif"
+    Image.new("RGB", (4, 4), color=(255, 255, 255)).save(str(src), "GIF")
+
+    results = convert_to_supported(src)
+
+    assert len(results) == 1
+    assert results[0].suffix == ".png"
+    assert results[0].exists()
+
+
+def test_pillow_conversion_result_is_valid_png(tmp_path):
+    src = tmp_path / "image.webp"
+    Image.new("RGB", (4, 4), color=(128, 0, 0)).save(str(src), "WEBP")
+
+    results = convert_to_supported(src)
+    img = Image.open(results[0])
+
+    assert img.format == "PNG"
+    assert img.mode == "RGB"
