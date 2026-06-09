@@ -11,6 +11,8 @@ jobs:
   build:
     name: Build distribution
     runs-on: ubuntu-latest
+    outputs:
+      version: ${{ steps.get_version.outputs.version }}
     steps:
       - uses: actions/checkout@v4
 
@@ -19,6 +21,12 @@ jobs:
           python-version: "3.13"
 
       - run: uv build
+
+      - name: Get version
+        id: get_version
+        run: |
+          VERSION=$(grep '^version' pyproject.toml | head -1 | sed 's/.*"\(.*\)"/\1/')
+          echo "version=${VERSION}" >> $GITHUB_OUTPUT
 
       - uses: actions/upload-artifact@v4
         with:
@@ -56,3 +64,24 @@ jobs:
           path: dist/
 
       - uses: pypa/gh-action-pypi-publish@release/v1
+
+  install-test:
+    name: Install test from PyPI
+    needs: [build, publish-pypi]
+    runs-on: ubuntu-latest
+    steps:
+      - name: Wait for PyPI propagation
+        run: sleep 60
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.13"
+
+      - name: Install from PyPI
+        run: pip install "ndlocr-lite-mcp==${{ needs.build.outputs.version }}"
+
+      - name: Test import
+        run: python -c "import ndlocr_lite_mcp; print('Import OK')"
+
+      - name: Test CLI entry point
+        run: ndlocr-lite-mcp --help
