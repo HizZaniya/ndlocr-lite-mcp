@@ -241,6 +241,28 @@ jobs:
 
 ## 制約・前提条件
 
-- PyPI / TestPyPI の Trusted Publishers 設定は実施済み（既存 `publish.yml` が依存）
+### PyPI / TestPyPI Trusted Publishers の登録（未実施）
+
+`publish.yml` を動かすには、PyPI と TestPyPI それぞれで Trusted Publisher を登録する必要がある。
+
+**TestPyPI（test.pypi.org）:**
+
+1. https://test.pypi.org/manage/account/publishing/ を開く
+2. "Add a new pending publisher" に以下を入力：
+   - PyPI Project Name: `ndlocr-lite-mcp`
+   - Owner: `HizZaniya`
+   - Repository name: `ndlocr-lite-mcp`
+   - Workflow filename: `publish.yml`
+   - Environment name:（空欄）
+
+**PyPI（pypi.org）:**
+
+1. https://pypi.org/manage/account/publishing/ を開く
+2. 同じ値で登録（Workflow filename: `publish.yml`）
+
+登録後、初回リリース時に PyPI プロジェクトが自動作成される。
+
+### その他の前提条件
+
 - main ブランチへの直接 push を許可する（`github-actions[bot]` からの push を branch protection でブロックしていないこと）
 - `GITHUB_TOKEN` の `contents: write` 権限はリポジトリのデフォルト設定で有効
