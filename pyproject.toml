@@ -64,12 +64,20 @@ venv = ".venv"
 [tool.ty.environment]
 python-version = "3.13"
 
+[tool.commitizen]
+name = "cz_conventional_commits"
+tag_format = "v$version"
+version_scheme = "pep440"
+version_provider = "pep621"
+update_changelog_on_bump = true
+
 [tool.pytest.ini_options]
 testpaths = ["tests"]
 asyncio_mode = "auto"
 
 [dependency-groups]
 dev = [
+    "commitizen>=4.0",
     "pytest>=8.0",
     "pytest-asyncio>=0.24.0",
     "pytest-mock>=3.14",
