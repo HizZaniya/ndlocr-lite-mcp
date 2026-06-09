@@ -9,6 +9,19 @@ description = "MCP server wrapping the NDLOCR-lite CLI"
 readme = "README.md"
 requires-python = ">=3.13"
 license = { file = "LICENSE" }
+authors = [
+    { name = "HizZaniya" },
+]
+keywords = ["mcp", "ocr", "ndlocr", "japanese", "document"]
+classifiers = [
+    "Development Status :: 3 - Alpha",
+    "Intended Audience :: Developers",
+    "License :: OSI Approved :: MIT License",
+    "Programming Language :: Python :: 3",
+    "Programming Language :: Python :: 3.13",
+    "Topic :: Scientific/Engineering :: Image Recognition",
+    "Topic :: Text Processing",
+]
 dependencies = [
     "fastmcp>=3.3.1",
     "pymupdf>=1.25",
@@ -16,6 +29,11 @@ dependencies = [
     "pillow-heif>=0.21",
     "cairosvg>=2.7",
 ]
+
+[project.urls]
+Homepage = "https://github.com/HizZaniya/ndlocr-lite-mcp"
+Repository = "https://github.com/HizZaniya/ndlocr-lite-mcp"
+"Bug Tracker" = "https://github.com/HizZaniya/ndlocr-lite-mcp/issues"
 
 [project.scripts]
 ndlocr-lite-mcp = "ndlocr_lite_mcp.server:main"
